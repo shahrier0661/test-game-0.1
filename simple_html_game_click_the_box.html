@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click the Box Game</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    #gameArea {
+      position: relative;
+      width: 600px;
+      height: 400px;
+      margin: 20px auto;
+      background: white;
+      border: 2px solid black;
+    }
+    #box {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: red;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Click the Box Game</h1>
+<p>Score: <span id="score">0</span></p>
+<p>Time: <span id="time">10</span>s</p>
+
+<div id="gameArea">
+  <div id="box"></div>
+</div>
+
+<script>
+  const box = document.getElementById("box");
+  const scoreDisplay = document.getElementById("score");
+  const timeDisplay = document.getElementById("time");
+
+  let score = 0;
+  let time = 10;
+
+  function moveBox() {
+    const x = Math.random() * 550;
+    const y = Math.random() * 350;
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+  }
+
+  box.onclick = function () {
+    score++;
+    scoreDisplay.textContent = score;
+    moveBox();
+  };
+
+  function countdown() {
+    time--;
+    timeDisplay.textContent = time;
+
+    if (time <= 0) {
+      clearInterval(timer);
+      alert("Game Over! Your score: " + score);
+      location.reload();
+    }
+  }
+
+  const timer = setInterval(countdown, 1000);
+
+  moveBox();
+</script>
+
+</body>
+</html>
